@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Company Profile Malika Production — Solusi terpadu hunian, properti, dan penyelenggaraan acara berbasis di Kediri.">
+  <meta name="theme-color" content="#0F2337">
+  <title>Malika Production | Company Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F2337;
+      --navy-light: #16304B;
+      --gold: #C8A24A;
+      --gold-soft: #E5D1A2;
+      --bg-light: #F8FAFC;
+      --card-bg: #F6F7F4;
+      --text-dark: #1E293B;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --white: #FFFFFF;
+      --wa-green: #25D366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(15, 35, 55, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 1.05rem;
+      line-height: 1.15;
+    }
+
+    .brand span {
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--gold);
+      color: var(--navy) !important;
+      font-weight: 700 !important;
+      font-size: 0.85rem;
+      padding: 9px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--gold-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Mobile Menu Toggle */
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(200, 162, 74, 0.5);
+      color: var(--white);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 72px 0 80px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(200, 162, 74, 0.16);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    .hero-box {
+      max-width: 820px;
+      position: relative;
+      z-index: 2;
+      border-left: 4px solid var(--gold);
+      padding-left: 28px;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+      line-height: 1.22;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .accent {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      color: #CBD5E1;
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+      background-color: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Section Base */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-white {
+      background-color: var(--white);
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      color: var(--navy);
+      line-height: 1.25;
+      margin-top: 6px;
+    }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-dark);
+      font-size: 1.02rem;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .quote-card {
+      background-color: var(--card-bg);
+      border-left: 5px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 28px 30px;
+      box-shadow: 0 8px 24px rgba(15, 35, 55, 0.05);
+    }
+
+    .quote-card p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.22rem;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.55;
+    }
+
+    /* Services Responsive Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: 6px;
+      padding: 22px 24px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(15, 35, 55, 0.08);
+    }
+
+    .service-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Contact Section */
+    .contact-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 40px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .contact-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      margin-bottom: 8px;
+    }
+
+    .contact-banner p {
+      color: #CBD5E1;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .contact-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .meta-item a,
+    .meta-item strong {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .meta-item a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--navy);
+      color: #94A3B8;
+      padding: 22px 0;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(200, 162, 74, 0.25);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer strong {
+      color: var(--gold);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 56px 0 64px;
+      }
+      .section {
+        padding: 56px 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 16px;
+        border-bottom: 2px solid var(--gold);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-cta {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-box {
+        padding-left: 18px;
+      }
+
+      .contact-banner {
+        padding: 28px 22px;
+      }
+    }
+
+    /* Print / Export PDF */
+    @media print {
+      .navbar,
+      .hero-actions {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .hero,
+      .contact-banner,
+      .footer {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .service-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand">
+        MALIKA PRODUCTION
+        <span>Based on Kediri</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false" onclick="toggleMenu(this)">
+        ☰
+      </button>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#tentang" onclick="closeMenu()">Tentang Kami</a></li>
+          <li><a href="#layanan" onclick="closeMenu()">Lini Layanan</a></li>
+          <li><a href="#kontak" onclick="closeMenu()">Kontak</a></li>
+          <li>
+            <a class="nav-cta" href="https://wa.me/6282221734440" target="_blank" rel="noopener">
+              WA: 0822-2173-4440
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="beranda">
+    <div class="container">
+      <div class="hero-box">
+        <div class="eyebrow">Tentang Malika Production</div>
+        <h1>
+          Mewujudkan Ruang Impian dan Momen Istimewa dalam
+          <span class="accent">Satu Ekosistem Terpadu.</span>
+        </h1>
+        <p class="hero-sub">
+          Mitra solusi terintegrasi yang menyatukan kebutuhan hunian, properti, dan penyelenggaraan acara di bawah satu atap—selaras, tepat waktu, dan berkesan.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://wa.me/6282221734440" target="_blank" rel="noopener">
+            Hubungi WhatsApp
+          </a>
+          <a class="btn-outline" href="#layanan">
+            Lihat Lini Layanan
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Kami -->
+  <section class="section section-white" id="tentang">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Banyak orang dan pelaku usaha sering menghadapi kendala saat merencanakan acara besar maupun membangun dan menata ruang. Prosesnya kerap terasa rumit dan melelahkan karena harus mengoordinasikan terlalu banyak vendor secara terpisah—mulai dari urusan konstruksi, interior, hingga kebutuhan perlengkapan dan penyelenggaraan acara.
+          </p>
+          <p>
+            Malika Production hadir sebagai mitra solusi terintegrasi yang menyatukan kebutuhan hunian, properti, dan penyelenggaraan acara di bawah satu atap. Dengan dukungan tim profesional serta standar eksekusi yang rapi, kami merancang, membangun, dan mengeksekusi setiap detail kebutuhan Anda secara menyeluruh agar hasil akhirnya selaras, tepat waktu, dan berkesan.
+          </p>
+        </div>
+
+        <aside class="quote-card">
+          <p>
+            “Bukan sekadar menyediakan jasa satuan, tetapi menghadirkan ekosistem layanan terpadu agar setiap ruang dan momen Anda terwujud dengan lebih sempurna.”
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lini Layanan -->
+  <section class="section" id="layanan">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Ekosistem Layanan</div>
+        <h2 class="section-title">Lini Layanan Kami</h2>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <h3>Malika Properti</h3>
+          <p>Layanan terpadu untuk transaksi jual beli aset bangunan, penyewaan properti, serta jasa konstruksi dan pembangunan dari tahap perencanaan hingga serah terima.</p>
+        </article>
+
+        <article class="service-card">
+          <h3>Malika Interior</h3>
+          <p>Perancangan dan pengerjaan desain interior fungsional maupun estetis untuk hunian pribadi, kantor, dan ruang komersial.</p>
+        </article>
+
+        <article class="service-card">
+          <h3>Malika Korden</h3>
+          <p>Penyediaan dan pemasangan berbagai model tirai, blinds, dan pelengkap tata jendela yang disesuaikan dengan karakter ruangan.</p>
+        </article>
+
+        <article class="service-card">
+          <h3>Malika Wedding & Event Organizer</h3>
+          <p>Perencanaan, manajemen konsep, dan eksekusi profesional untuk pernikahan, acara korporat, maupun berbagai perhelatan khusus.</p>
+        </article>
+
+        <article class="service-card">
+          <h3>Malika Dekorasi</h3>
+          <p>Penataan visual dan artistik panggung, pelaminan, serta ruang acara dengan konsep tematik yang elegan.</p>
+        </article>
+
+        <article class="service-card">
+          <h3>Malika Tenda</h3>
+          <p>Penyewaan dan instalasi berbagai jenis tenda acara beserta perlengkapan pendukung yang kokoh dan tertata rapi.</p>
+        </article>
+
+        <article class="service-card">
+          <h3>Malika Catering</h3>
+          <p>Layanan penyajian hidangan bercita rasa tinggi dengan pilihan menu beragam dan standar kebersihan terjaga untuk berbagai skala acara.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak -->
+  <section class="section section-white" id="kontak">
+    <div class="container">
+      <div class="contact-banner">
+        <div>
+          <h2>Konsultasi & Pemesanan</h2>
+          <p>Diskusikan kebutuhan ruang, properti, maupun acara Anda bersama tim kami.</p>
+          <div class="contact-meta">
+            <div class="meta-item">
+              <span>WhatsApp</span>
+              <a href="https://wa.me/6282221734440" target="_blank" rel="noopener">0822-2173-4440</a>
+            </div>
+            <div class="meta-item">
+              <span>Instagram</span>
+              <strong>@malikaproduction5758</strong>
+            </div>
+            <div class="meta-item">
+              <span>Lokasi</span>
+              <strong>Kediri, Jawa Timur</strong>
+            </div>
+          </div>
+        </div>
+
+        <a class="btn-primary" href="https://wa.me/6282221734440" target="_blank" rel="noopener">
+          Chat 0822-2173-4440
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Malika Production</strong> — Based on Kediri</span>
+      <span>© 2026 Malika Production</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(btn) {
+      const nav = document.getElementById('navLinks');
+      const isOpen = nav.classList.toggle('active');
+      btn.setAttribute('aria-expanded', isOpen);
+    }
+
+    function closeMenu() {
+      const nav = document.getElementById('navLinks');
+      const btn = document.querySelector('.menu-toggle');
+      nav.classList.remove('active');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+  </script>
+</body>
+</html>
